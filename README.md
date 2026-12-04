@@ -1,8 +1,8 @@
 # Project FFB
 
-A static, browser-style website designed for GitHub Pages. Visitors see a
-password prompt, choose a title and favicon, then use the search/address bar
-and embedded web view.
+A static website designed for GitHub Pages. Visitors see a password prompt,
+choose a page title and favicon, then get a Project FFB page with a direct
+link to open Blooket.
 
 ## Important: demo password only
 
@@ -54,5 +54,6 @@ domain and at a project URL such as `username.github.io/repository/`.
 
 The chosen title and favicon are saved in that visitor's browser. Favicon
 choices use `start.png` and `favicon1.png` through `favicon5.png` from the
-repository root. Some sites block being embedded in the web view; use the
-arrow next to the address bar to open those sites in a new tab.
+repository root. The menu displays the fixed `logo.png` and “Project FFB”
+branding. Blooket cannot be embedded in this page, so use the menu button or
+the center link to open it directly in a new tab.

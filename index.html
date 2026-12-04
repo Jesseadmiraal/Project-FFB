@@ -15,7 +15,7 @@
       <section id="login-view" class="view login-view" aria-labelledby="login-heading" hidden>
         <div class="login-layout">
           <div class="intro">
-            <a class="wordmark" href="./" aria-label="Project FFB home"><span class="brand-mark">P</span> Project FFB</a>
+            <a class="wordmark" href="./" aria-label="Project FFB home"><img class="brand-logo" src="./logo.png" alt=""> Project FFB</a>
             <div class="intro-copy">
               <span class="eyebrow"><span class="status-dot"></span> Welcome to the new interface</span>
               <h1>A system that <br> feels like <span>perfect.</span></h1>
@@ -45,11 +45,11 @@
 
       <section id="setup-view" class="view setup-view" aria-labelledby="setup-heading" hidden>
         <div class="setup-shell">
-          <a class="wordmark setup-wordmark" href="./"><span class="brand-mark">P</span> Project FFB</a>
+          <a class="wordmark setup-wordmark" href="./" aria-label="Project FFB home"><img class="brand-logo" src="./logo.png" alt=""> Project FFB</a>
           <div class="setup-card">
             <div class="setup-preview">
               <div class="preview-favicon"><img id="preview-favicon" src="./start.png" alt=""></div>
-              <div><span class="preview-overline">YOUR NEW TAB</span><div class="preview-title" id="preview-title">Project FFB</div></div>
+              <div><span class="preview-overline">YOUR NEW TAB</span><div class="preview-title" id="preview-title">Start</div></div>
               <span class="preview-close">×</span>
             </div>
             <h1 id="setup-heading">First, a little bit<br><span>faking.</span></h1>
@@ -65,6 +65,7 @@
                 <button type="button" class="favicon-option" data-icon="favicon3.png" aria-label="Favicon 3" aria-pressed="false"><img src="./favicon3.png" alt=""></button>
                 <button type="button" class="favicon-option" data-icon="favicon4.png" aria-label="Favicon 4" aria-pressed="false"><img src="./favicon4.png" alt=""></button>
                 <button type="button" class="favicon-option" data-icon="favicon5.png" aria-label="Favicon 5" aria-pressed="false"><img src="./favicon5.png" alt=""></button>
+                <button type="button" class="favicon-option" data-icon="favicon6.png" aria-label="Favicon 6" aria-pressed="false"><img src="./favicon6.png" alt=""></button>
               </div>
               <p id="setup-error" class="error-message" role="alert" hidden></p>
               <button class="primary-button setup-button" type="submit"><span>That looks good!</span><span aria-hidden="true">→</span></button>
@@ -74,76 +75,50 @@
         </div>
       </section>
 
-      <section id="browser-view" class="view browser-view" aria-label="Your browser" hidden>
-        <header class="browser-topbar">
-          <a class="browser-brand" href="./" aria-label="Project FFB home"><span class="brand-mark">P</span></a>
-          <div class="tab-strip">
-            <div class="browser-tab">
-              <img id="tab-favicon" class="tab-favicon" src="./start.png" alt="">
-              <span id="tab-title" class="tab-title">Start</span>
-              <button id="close-tab" class="tab-close" type="button" aria-label="Close tab">×</button>
-            </div>
-            <button id="new-tab" class="new-tab" type="button" aria-label="New tab">+</button>
+      <section id="blooket-view" class="view blooket-view" aria-label="Blooket" hidden>
+        <header class="site-menu">
+          <div class="site-identity">
+            <img src="./logo.png" alt="">
+            <span>Project FFB</span>
           </div>
-          <div class="top-actions">
-            <button id="settings-button" class="icon-button" type="button" aria-label="Change browser title and icon" title="Faking">☼</button>
-            <button id="logout-button" class="logout-button" type="button">Lock up <span aria-hidden="true">↗</span></button>
-          </div>
+          <nav class="menu-actions" aria-label="Page controls">
+            <button id="customize-button" class="menu-button customize-button" type="button"><span aria-hidden="true">☼</span> Customize</button>
+            <a class="menu-button" href="https://www.blooket.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> Open in new tab</a>
+            <button id="lock-button" class="menu-button lock-button" type="button"><span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><path d="M12 14v3"></path></svg></span> Lock</button>
+          </nav>
         </header>
-        <div class="browser-toolbar">
-          <div class="navigation-buttons">
-            <button id="back-button" class="nav-button" type="button" aria-label="Go back" title="Go back">←</button>
-            <button id="forward-button" class="nav-button" type="button" aria-label="Go forward" title="Go forward">→</button>
-            <button id="reload-button" class="nav-button" type="button" aria-label="Reload page" title="Reload">↻</button>
-          </div>
-          <form id="address-form" class="address-form">
-            <span class="address-lock" aria-hidden="true">⌑</span>
-            <input id="address-bar" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Search or enter a website address" aria-label="Search or enter a website address">
-            <button type="submit" class="address-go" aria-label="Go to address">↵</button>
-          </form>
-          <button id="open-external" class="external-button" type="button" title="Open in a new tab">↗</button>
-        </div>
-        <div class="browser-content">
-          <div id="start-page" class="start-page">
-            <div class="start-content">
-              <span class="start-sparkle">✳</span>
-              <p class="eyebrow start-eyebrow">A FRESH PAGE, A FRESH START</p>
-              <h1>Where to<br><span>today?</span></h1>
-              <p class="start-description">Type a search or web address up above and see where it takes you.</p>
-              <div class="quick-links">
-                <button type="button" class="quick-link" data-url="https://en.wikipedia.org"><span class="quick-icon wiki-icon">W</span><span>Wikipedia</span><span class="quick-arrow">↗</span></button>
-                <button type="button" class="quick-link" data-url="https://www.are.na"><span class="quick-icon arena-icon">a.</span><span>Are.na</span><span class="quick-arrow">↗</span></button>
-                <button type="button" class="quick-link" data-url="https://www.archive.org"><span class="quick-icon web-icon">◎</span><span>Take a wander</span><span class="quick-arrow">↗</span></button>
-              </div>
-              <p class="frame-note">Some sites don't allow themselves to be shown inside another page. If one doesn't load, open it in a new tab with ↗.</p>
-            </div>
-            <div class="start-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-sun">✳</div><div class="art-star star-one">✦</div><div class="art-star star-two">✳</div><div class="art-star star-three">·</div></div>
-          </div>
-          <iframe id="browser-frame" class="browser-frame" title="Web page" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
-        </div>
-        <div id="settings-panel" class="settings-backdrop" hidden>
-          <section class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-heading">
-            <button id="settings-close" class="dialog-close" type="button" aria-label="Close settings">×</button>
-            <div class="eyebrow">A LITTLE REFRESH</div>
-            <h2 id="settings-heading">Make it yours.</h2>
-            <form id="settings-form">
-              <label for="settings-title">Browser title</label>
-              <input id="settings-title" type="text" maxlength="32" required>
+        <main class="blooket-content">
+          <section class="blooket-message" aria-labelledby="blooket-message-heading">
+            <div class="blooket-message-icon" aria-hidden="true">↗</div>
+            <p class="eyebrow">READY WHEN YOU ARE</p>
+            <h1 id="blooket-message-heading">Blooket opens<br><span>in a new tab.</span></h1>
+            <p>Blooket doesn't allow itself to load inside this page. Open it directly to sign in and play.</p>
+            <a class="open-blooket-button" href="https://www.blooket.com/" target="_blank" rel="noopener noreferrer">Open Blooket <span aria-hidden="true">↗</span></a>
+          </section>
+        </main>
+        <div id="customize-panel" class="customize-backdrop" hidden>
+          <section class="customize-dialog" role="dialog" aria-modal="true" aria-labelledby="customize-heading">
+            <button id="customize-close" class="dialog-close" type="button" aria-label="Close customization">×</button>
+            <div class="eyebrow">YOUR PAGE</div>
+            <h2 id="customize-heading">Make it yours.</h2>
+            <form id="customize-form">
+              <label for="customize-title">Page title</label>
+              <input id="customize-title" type="text" maxlength="32" required>
               <label class="icon-label">Favicon</label>
-              <div id="settings-favicon-options" class="favicon-options" role="group" aria-label="Choose a favicon">
-                <button type="button" class="favicon-option selected" data-icon="start.png" aria-label="Start favicon" aria-pressed="true"><img src="./start.png" alt=""></button>
-                <button type="button" class="favicon-option" data-icon="favicon1.png" aria-label="Favicon 1" aria-pressed="false"><img src="./favicon1.png" alt=""></button>
-                <button type="button" class="favicon-option" data-icon="favicon2.png" aria-label="Favicon 2" aria-pressed="false"><img src="./favicon2.png" alt=""></button>
-                <button type="button" class="favicon-option" data-icon="favicon3.png" aria-label="Favicon 3" aria-pressed="false"><img src="./favicon3.png" alt=""></button>
-                <button type="button" class="favicon-option" data-icon="favicon4.png" aria-label="Favicon 4" aria-pressed="false"><img src="./favicon4.png" alt=""></button>
-                <button type="button" class="favicon-option" data-icon="favicon5.png" aria-label="Favicon 5" aria-pressed="false"><img src="./favicon5.png" alt=""></button>
+              <div id="customize-favicon-options" class="favicon-options" role="group" aria-label="Choose a favicon">
+                <button type="button" class="favicon-option" data-icon="start.png" aria-label="Start favicon"><img src="./start.png" alt=""></button>
+                <button type="button" class="favicon-option" data-icon="favicon1.png" aria-label="Favicon 1"><img src="./favicon1.png" alt=""></button>
+                <button type="button" class="favicon-option" data-icon="favicon2.png" aria-label="Favicon 2"><img src="./favicon2.png" alt=""></button>
+                <button type="button" class="favicon-option" data-icon="favicon3.png" aria-label="Favicon 3"><img src="./favicon3.png" alt=""></button>
+                <button type="button" class="favicon-option" data-icon="favicon4.png" aria-label="Favicon 4"><img src="./favicon4.png" alt=""></button>
+                <button type="button" class="favicon-option" data-icon="favicon5.png" aria-label="Favicon 5"><img src="./favicon5.png" alt=""></button>
+                <button type="button" class="favicon-option" data-icon="favicon6.png" aria-label="Favicon 6"><img src="./favicon6.png" alt=""></button>
               </div>
-              <p id="settings-error" class="error-message" role="alert" hidden></p>
+              <p id="customize-error" class="error-message" role="alert" hidden></p>
               <button class="primary-button setup-button" type="submit"><span>Save changes</span><span aria-hidden="true">→</span></button>
             </form>
           </section>
         </div>
-        <footer class="browser-footer"><span><span class="status-dot"></span> YOUR OWN LITTLE CORNER</span><span>Take your time out there.</span></footer>
       </section>
     </main>
   </body>
