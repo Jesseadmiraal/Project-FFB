@@ -55,5 +55,7 @@ domain and at a project URL such as `username.github.io/repository/`.
 The chosen title and favicon are saved in that visitor's browser. Favicon
 choices use `start.png` and `favicon1.png` through `favicon5.png` from the
 repository root. The menu displays the fixed `logo.png` and “Project FFB”
-branding. Blooket cannot be embedded in this page, so use the menu button or
-the center link to open it directly in a new tab.
+branding. The mini browser can display Mozilla Add-ons in a sandboxed frame
+when that site permits embedding. Blooket blocks embedding, so it opens in a
+separate tab. This is a limited web view, not a full browser: the address bar
+only accepts Mozilla Add-ons and Blooket.

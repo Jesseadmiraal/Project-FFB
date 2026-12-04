@@ -75,7 +75,7 @@
         </div>
       </section>
 
-      <section id="blooket-view" class="view blooket-view" aria-label="Blooket" hidden>
+      <section id="browser-view" class="view blooket-view" aria-label="Mini browser" hidden>
         <header class="site-menu">
           <div class="site-identity">
             <img src="./logo.png" alt="">
@@ -83,19 +83,44 @@
           </div>
           <nav class="menu-actions" aria-label="Page controls">
             <button id="customize-button" class="menu-button customize-button" type="button"><span aria-hidden="true">☼</span> Customize</button>
-            <a class="menu-button" href="https://www.blooket.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> Open in new tab</a>
+            <a class="menu-button" id="browser-open-tab" href="https://addons.mozilla.org/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> Open in new tab</a>
             <button id="lock-button" class="menu-button lock-button" type="button"><span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><path d="M12 14v3"></path></svg></span> Lock</button>
           </nav>
         </header>
-        <main class="blooket-content">
-          <section class="blooket-message" aria-labelledby="blooket-message-heading">
-            <div class="blooket-message-icon" aria-hidden="true">↗</div>
-            <p class="eyebrow">READY WHEN YOU ARE</p>
-            <h1 id="blooket-message-heading">Blooket opens<br><span>in a new tab.</span></h1>
-            <p>Blooket doesn't allow itself to load inside this page. Open it directly to sign in and play.</p>
-            <a class="open-blooket-button" href="https://www.blooket.com/" target="_blank" rel="noopener noreferrer">Open Blooket <span aria-hidden="true">↗</span></a>
-          </section>
-        </main>
+        <div class="browser-content">
+          <div class="browser-toolbar">
+            <nav class="browser-navigation" aria-label="Browser controls">
+              <button id="browser-back" class="browser-control" type="button" aria-label="Back" title="Back" disabled>‹</button>
+              <button id="browser-forward" class="browser-control" type="button" aria-label="Forward" title="Forward" disabled>›</button>
+              <button id="browser-reload" class="browser-control" type="button" aria-label="Reload" title="Reload">↻</button>
+            </nav>
+            <form id="browser-address-form" class="browser-address-form">
+              <label class="sr-only" for="browser-address">Website address</label>
+              <input id="browser-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Enter addons.mozilla.org or blooket.com">
+              <button type="submit">Go</button>
+            </form>
+            <div class="browser-shortcuts" aria-label="Quick links">
+              <button type="button" data-browser-url="https://addons.mozilla.org/">Mozilla Add-ons</button>
+              <a href="https://www.blooket.com/" target="_blank" rel="noopener noreferrer">Blooket ↗</a>
+            </div>
+          </div>
+          <div class="browser-frame-wrap">
+            <iframe
+              id="browser-frame"
+              title="Mini browser page"
+              src="about:blank"
+              sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-scripts allow-same-origin"
+              referrerpolicy="no-referrer"
+            ></iframe>
+            <div id="browser-empty" class="browser-empty">
+              <p class="eyebrow">MINI BROWSER</p>
+              <h1>Where would you<br><span>like to go?</span></h1>
+              <p>Open Mozilla Add-ons here, or use Blooket in a separate tab.</p>
+              <button class="open-blooket-button" type="button" data-browser-url="https://addons.mozilla.org/">Open Mozilla Add-ons <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <p id="browser-status" class="browser-status" role="status" aria-live="polite">Only Mozilla Add-ons can open here. Blooket opens in a new tab.</p>
+        </div>
         <div id="customize-panel" class="customize-backdrop" hidden>
           <section class="customize-dialog" role="dialog" aria-modal="true" aria-labelledby="customize-heading">
             <button id="customize-close" class="dialog-close" type="button" aria-label="Close customization">×</button>

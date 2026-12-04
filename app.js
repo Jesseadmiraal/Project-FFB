@@ -1,7 +1,7 @@
 const views = {
   login: document.querySelector("#login-view"),
   setup: document.querySelector("#setup-view"),
-  blooket: document.querySelector("#blooket-view"),
+  browser: document.querySelector("#browser-view"),
 };
 
 const allowedFavicons = ["start.png", "favicon1.png", "favicon2.png", "favicon3.png", "favicon4.png", "favicon5.png"];
@@ -60,10 +60,87 @@ function selectFavicon(container, icon) {
   }
 }
 
-function openBlooket() {
+function openBrowser() {
   applyPreferences(preferences);
-  showView("blooket");
+  showView("browser");
 }
+
+function parseBrowserAddress(value) {
+  const input = value.trim();
+  if (!input) return null;
+
+  let url;
+  try {
+    url = new URL(/^[a-z][a-z\d+.-]*:\/\//i.test(input) ? input : `https://${input}`);
+  } catch (error) {
+    if (error instanceof TypeError) return null;
+    throw error;
+  }
+
+  const hostname = url.hostname.toLowerCase();
+  const isBlooket = hostname === "blooket.com" || hostname.endsWith(".blooket.com");
+  if (url.protocol !== "https:" || url.username || url.password || (hostname !== "addons.mozilla.org" && !isBlooket)) {
+    return null;
+  }
+  return url;
+}
+
+function openBrowserAddress(value) {
+  const url = parseBrowserAddress(value);
+  const status = document.querySelector("#browser-status");
+  if (!url) {
+    status.textContent = "Enter an HTTPS address for addons.mozilla.org or blooket.com.";
+    return;
+  }
+
+  if (url.hostname === "blooket.com" || url.hostname.endsWith(".blooket.com")) {
+    window.open(url.href, "_blank", "noopener,noreferrer");
+    document.querySelector("#browser-address").value = url.href;
+    document.querySelector("#browser-open-tab").href = url.href;
+    document.querySelector("#browser-frame").src = "about:blank";
+    document.querySelector("#browser-empty").hidden = false;
+    status.textContent = "Blooket opened in a new tab because it blocks embedding.";
+    return;
+  }
+
+  const frame = document.querySelector("#browser-frame");
+  frame.src = url.href;
+  document.querySelector("#browser-address").value = url.href;
+  document.querySelector("#browser-open-tab").href = url.href;
+  document.querySelector("#browser-empty").hidden = true;
+  status.textContent = "Loading Mozilla Add-ons…";
+}
+
+document.querySelector("#browser-address-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  openBrowserAddress(document.querySelector("#browser-address").value);
+});
+
+document.querySelectorAll("[data-browser-url]").forEach((button) => {
+  button.addEventListener("click", () => openBrowserAddress(button.dataset.browserUrl));
+});
+
+document.querySelector("#browser-back").addEventListener("click", () => {
+  document.querySelector("#browser-frame").contentWindow.history.back();
+});
+
+document.querySelector("#browser-forward").addEventListener("click", () => {
+  document.querySelector("#browser-frame").contentWindow.history.forward();
+});
+
+document.querySelector("#browser-reload").addEventListener("click", () => {
+  const frame = document.querySelector("#browser-frame");
+  if (frame.src !== "about:blank") frame.src = frame.src;
+});
+
+document.querySelector("#browser-frame").addEventListener("load", () => {
+  const frame = document.querySelector("#browser-frame");
+  if (frame.src === "about:blank") return;
+  document.querySelector("#browser-back").disabled = false;
+  document.querySelector("#browser-forward").disabled = false;
+  document.querySelector("#browser-status").textContent =
+    "If the page is blank, the website may block embedding. Use Open in new tab instead.";
+});
 
 async function hashPassword(value) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
@@ -89,7 +166,7 @@ document.querySelector("#login-form").addEventListener("submit", async (event) =
       return;
     }
     preferences = readPreferences();
-    if (preferences) openBlooket();
+    if (preferences) openBrowser();
     else showView("setup");
   } catch (error) {
     console.error("Could not check the demo password:", error);
@@ -137,7 +214,7 @@ document.querySelector("#setup-form").addEventListener("submit", (event) => {
     console.error("Could not save browser preferences:", error);
     return;
   }
-  openBlooket();
+  openBrowser();
 });
 
 document.querySelector("#customize-button").addEventListener("click", () => {

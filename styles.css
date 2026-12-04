@@ -106,6 +106,28 @@ form label { display: block; margin-bottom: 9px; color: #4d4e48; font-size: 12px
 .customize-button:hover { background: #e4ecdf; }
 .lock-button { background: transparent; }
 .blooket-content { display: grid; min-height: 0; flex: 1; place-items: center; padding: 32px 22px; background: radial-gradient(ellipse at 50% 45%, #fff 0%, #f5f4f1 76%); }
+.browser-content { display: flex; min-height: 0; flex: 1; flex-direction: column; background: var(--paper); }
+.browser-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: #fbfbf9; }
+.browser-navigation { display: flex; gap: 3px; }
+.browser-control { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: #5b5d55; cursor: pointer; font-size: 20px; line-height: 1; }
+.browser-control:hover:not(:disabled) { border-color: #cbd6c8; background: #f5f7f3; }
+.browser-control:disabled { color: #aaa99f; cursor: default; }
+.browser-address-form { display: flex; min-width: 180px; height: 36px; flex: 1 1 260px; gap: 6px; margin: 0; }
+.browser-address-form input { width: 100%; min-width: 0; padding: 0 12px; border: 1px solid #e4e3dd; border-radius: 8px; background: #fff; color: var(--ink); font-size: 12px; }
+.browser-address-form button { padding: 0 14px; border: 0; border-radius: 8px; background: #536d59; color: #fff; cursor: pointer; font-size: 12px; }
+.browser-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.browser-shortcuts button, .browser-shortcuts a { display: inline-flex; min-height: 32px; align-items: center; padding: 0 10px; border: 1px solid #e7e7e1; border-radius: 8px; background: #fff; color: #5b5d55; cursor: pointer; font-size: 11px; text-decoration: none; }
+.browser-shortcuts button:hover, .browser-shortcuts a:hover { background: #f5f7f3; }
+.browser-frame-wrap { position: relative; min-height: 0; flex: 1; background: #fff; }
+.browser-frame-wrap iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.browser-empty { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; background: radial-gradient(ellipse at 50% 45%, #fff 0%, #f5f4f1 76%); text-align: center; }
+.browser-empty .eyebrow { margin: 0; }
+.browser-empty h1 { margin: 15px 0 13px; font-family: Georgia, serif; font-size: clamp(42px, 6vw, 58px); font-weight: 400; letter-spacing: -1.7px; line-height: 1.02; }
+.browser-empty h1 span { color: #789078; font-style: italic; }
+.browser-empty > p:not(.eyebrow) { max-width: 360px; margin: 0 auto; color: #85867e; font-size: 13px; line-height: 1.8; }
+.browser-empty .open-blooket-button { border: 0; cursor: pointer; font-family: inherit; }
+.browser-status { min-height: 27px; margin: 0; padding: 6px 12px; border-top: 1px solid var(--line); background: #fbfbf9; color: #85867e; font-size: 10px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 .blooket-message { width: min(100%, 470px); text-align: center; }
 .blooket-message-icon { display: grid; width: 48px; height: 48px; margin: 0 auto 23px; place-items: center; border: 1px solid #e8e7e1; border-radius: 15px; background: #fff; color: var(--green-dark); font-size: 22px; }
 .blooket-message .eyebrow { margin: 0; }
@@ -147,4 +169,8 @@ form label { display: block; margin-bottom: 9px; color: #4d4e48; font-size: 12px
   .site-menu { align-items: flex-start; flex-direction: column; gap: 8px; padding: 10px 12px; }
   .menu-actions { width: 100%; gap: 5px; }
   .menu-button { min-height: 31px; padding: 0 8px; font-size: 10px; }
+  .browser-toolbar { align-items: stretch; gap: 7px; padding: 8px; }
+  .browser-navigation { flex: 0 0 auto; }
+  .browser-address-form { flex-basis: calc(100% - 112px); }
+  .browser-shortcuts { width: 100%; }
 }
